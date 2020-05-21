@@ -15,3 +15,7 @@ https://github.com/bajpangosh/High-Traffic-wordpress-server-configuration/blob/m
 https://github.com/bajpangosh/High-Traffic-wordpress-server-configuration/blob/master/kloudboy/wordpress.conf
 
 https://github.com/bajpangosh/High-Traffic-wordpress-server-configuration/blob/master/kloudboy/security.conf
+
+## SSL
+
+https://www.linode.com/docs/security/ssl/create-a-self-signed-tls-certificate/
