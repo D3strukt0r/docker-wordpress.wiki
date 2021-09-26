@@ -1,7 +1,7 @@
 Following is an actual example of (Wund Expertin Plus)[https://wundexpertinplus.ch]
 
 ```yaml
-version: "3.2"
+version: "3.4"
 
 services:
   db:
@@ -63,7 +63,8 @@ services:
     depends_on:
       - db
     volumes:
-      - ./wp-content:/app/wp-content
+      - ./wp-content:/app/wp-content:ro
+      #- ./uploads:/app/wp-content/uploads:ro
     environment:
       DB_USER: ${DB_USERNAME}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -90,13 +91,14 @@ services:
       - php
     volumes:
       - ./wp-content:/app/wp-content:ro
+      #- ./uploads:/app/wp-content/uploads:ro
     labels:
       - traefik.enable=true
 
       # Redirect to HTTPS
-      - traefik.http.routers.wundexpertinplus0.entrypoints=http
-      - traefik.http.routers.wundexpertinplus0.rule=Host(`example.com`) || Host(`examepl.com`) || Host(`exampel.com`)
-      - traefik.http.routers.wundexpertinplus0.middlewares=to_https
+      - traefik.http.routers.example0.entrypoints=http
+      - traefik.http.routers.example0.rule=Host(`example.com`) || Host(`examepl.com`) || Host(`exampel.com`)
+      - traefik.http.routers.example0.middlewares=to_https
 
       # Redirect to main domain
       - traefik.http.routers.example1.entrypoints=https
@@ -104,8 +106,8 @@ services:
       - traefik.http.routers.example1.tls=true
       - traefik.http.routers.example1.tls.certresolver=le
       - traefik.http.routers.example1.middlewares=redirect-to-example
-      - traefik.http.middlewares.redirect-to-wundexpertinplus.redirectregex.regex=^https:\/\/([^\/]*)\/(.*)
-      - traefik.http.middlewares.redirect-to-wundexpertinplus.redirectregex.replacement=https://example.com/$${2}
+      - traefik.http.middlewares.redirect-to-example.redirectregex.regex=^https:\/\/([^\/]*)\/(.*)
+      - traefik.http.middlewares.redirect-to-example.redirectregex.replacement=https://example.com/$${2}
 
       # Main site
       - traefik.http.routers.example.entrypoints=https
@@ -121,6 +123,7 @@ networks:
 ```
 
 And a `.env` file to store critical data
+
 ```shell
 DB_ROOT_PASSWORD=!change_me!
 DB_USERNAME=appUser
