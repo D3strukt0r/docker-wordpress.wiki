@@ -10,7 +10,9 @@ services:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
     healthcheck:
+      # TODO: Test which is better
       test: ["CMD", "mysqladmin", "ping", "--user=${DB_USERNAME}", "--password=${DB_PASSWORD}"]
+      #test: mysqladmin -u${DB_USERNAME:-root} --password=${DB_PASSWORD} --silent ping >/dev/null || exit 1
       interval: 10s
       timeout: 5s
       retries: 3
